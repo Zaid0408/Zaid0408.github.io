@@ -77,24 +77,20 @@
       <p class="meta-line">SDE 1 intern · Feb 2025 – Jul 2025</p>
       <ul class="ship-list">
         <li>
-          <h3>Feedback service · owned end to end</h3>
-          <p>The single platform service that stores clinician feedback on AI-generated notes, summaries, QnA responses, and medical forms. Two gRPC endpoints over MySQL. Organization and user come from platform metadata, and a submit-once rule keeps a submitted record immutable. A repeat returns <code>AlreadyExists</code>. Shipped with unit tests and service-level gRPC integration tests.</p>
+          <h3>Feedback service · in production</h3>
+          <p>Designed and shipped the feedback service (gRPC, MySQL). It captures clinician feedback, ratings and thumbs up or down, on ambient notes, summaries, QnA, and forms. Persistence is multi-tenant and scoped per organization. A submit-once constraint per item keeps downstream quality analytics from double-counting a response.</p>
         </li>
         <li>
-          <h3>Appointments service · co-developed</h3>
-          <p>System of record for clinical appointments. Visit CRUD, schedule queries by provider and date range, note and composition attachments on encounters, and Pub/Sub notifications on every appointment change. Go, gRPC, MySQL, with unit tests and service-level gRPC integration tests.</p>
+          <h3>Organization service · in production</h3>
+          <p>Re-architected the organization service (gRPC, MySQL, Google Cloud Pub/Sub), the platform’s multi-tenant directory of clinics. Five internal services consume it, and it publishes change events over Pub/Sub. Built the admin console’s search and listing layer: case-insensitive substring search, composable filters on EMR type, login method, and billing method, offset/limit pagination capped at 100 rows with total counts, and scope-based authorization that restricts ops callers to the organization ids they are permitted to see.</p>
         </li>
         <li>
-          <h3>Load, then the cluster that shipped</h3>
-          <p>Distributed load simulations across 3 GCP VM clusters. K6 at 600 concurrent users per VM, plus 200 concurrent users coordinated in parallel across all three regions. The p90 and p95 analysis was accepted, and that configuration shipped as Suki’s production US-West cluster. I also moved Suki Developer Platform API benchmarking onto K6, which set the high-concurrency baselines used as SLOs for the public endpoints.</p>
+          <h3>LLM evaluation harness</h3>
+          <p>Built an evaluation harness for clinical patient-summary quality. Curated 200 clinical notes (Athena, Epic) across 21 organizations from the Google FHIR store, and ran single-note and batch evaluations across 6 models: Gemini 3.7 and 3.8 Flash, Gemini 4 Hydrogen, Claude Haiku 5.5, GPT-6 Luna, and MedGemma 2. Tracked input, output, and thinking tokens per note, and produced per-model cost estimates plus CSV and XLSX sheets that drove the final prompt and model selection.</p>
         </li>
         <li>
-          <h3>Interoperability and Form Filling</h3>
-          <p>Full regression coverage for the Interoperability initiative, aligning SDP APIs with the Web SDK and the iOS SDK, and for Form Filling, an ambient feature integrated with partner APIs. That coverage is what unblocked both launches.</p>
-        </li>
-        <li>
-          <h3>Redis integration suites</h3>
-          <p>Integration suites for internal RPC services talk to Redis with production-identical key patterns and check state transitions across microservice boundaries.</p>
+          <h3>Integration test suites</h3>
+          <p>Built integration test suites for internal RPC services. They connect to Redis with production-identical keys and mock stream data flow to validate state transitions across microservice boundaries. The checks also cover MySQL row-level assertions, BigQuery analytics-table validation, and Pub/Sub delivery and payload checks.</p>
         </li>
       </ul>
     </section>
